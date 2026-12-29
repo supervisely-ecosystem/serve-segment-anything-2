@@ -12,7 +12,8 @@ jobs:
   # config.json names the image of its version (supervisely/segment-anything-2:<version>), and docker/Dockerfile runs the
   # app from /app/repo with config.json's entrypoint as its CMD.
   Check-Image:
-    runs-on: gha-runner-supervisely-ecosystem
+    # It runs the pull request's own docker/check_image.py: a GitHub-hosted runner, never the self-hosted one with our credentials.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
         with:
